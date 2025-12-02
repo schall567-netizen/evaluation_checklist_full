@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>게임 종합 평가서 (O/X 체크리스트 풀버전)</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f8fafc;
+    margin: 0;
+    padding: 24px 32px 48px;
+    color: #0f172a;
+  }
+  h1 { font-size: 26px; margin-bottom: 8px; }
+  h2 { font-size: 20px; margin-top: 32px; margin-bottom: 6px; }
+  h3 { font-size: 16px; margin-top: 18px; margin-bottom: 4px; }
+  p.desc { font-size: 13px; color: #64748b; margin-top: 0; }
+  table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      margin-bottom: 24px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+  }
+  th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      font-size: 13px;
+      vertical-align: top;
+      text-align: left;
+  }
+  th {
+      background: #f1f5f9;
+      font-weight: 600;
+      text-align: center;
+  }
+  td.idx {
+      width: 40px;
+      text-align: center;
+      font-weight: 600;
+      background: #f8fafc;
+  }
+  td.qtext { font-size: 13px; }
+  .choice {
+      text-align: center;
+      width: 80px;
+  }
+  .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 8px;
+      background: #3b82f6;
+      color: white;
+  }
+  .btn:hover { background: #2563eb; }
+  .total-box {
+      margin-top: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+  }
+  .section-box {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 13px;
+      color: #1d4ed8;
+  }
+  textarea {
+      width: 100%;
+      min-height: 56px;
+      resize: vertical;
+      font-size: 13px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+  }
+  input[type="number"] {
+      width: 60px;
+      padding: 4px 6px;
+      font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎮 게임 종합 평가서 (O/X 체크리스트 풀버전)</h1>
+<p class="desc">
+각 항목은 5개의 세부 질문으로 나뉘며, <strong>예(O)=1점 / 아니오(X)=0점</strong>으로 평가합니다.<br>
+세부 질문 5개 합계가 해당 영역의 점수(0~5점)가 됩니다. 맨 아래 [총점 계산] 버튼으로 전체 점수를 확인할 수 있습니다.
+</p>
+
+<div class="section-box">
+<strong>[기본 규칙]</strong><br>
+• 각 문항에 대해 실제 플레이를 기준으로 <b>예 / 아니오</b>를 선택합니다.<br>
+• 애매하면 팀 내에서 기준을 통일한 뒤 사용하거나, '아니오'로 처리하는 등 내부 룰을 정해두세요.<br>
+• 코멘트에는 구체적인 사례(스테이지, 컷신, UI 위치 등)를 적어두면 나중에 리포트 작성이 편합니다.
+</div>
+
+<!-- 공통: 체크리스트 테이블 템플릿 설명
+     namePrefix_q1~q5 를 사용, value=1/0  -->
+
+<!-- ========================================================= -->
+<!-- 섹션 1. 게임 정체성 -->
+<!-- ========================================================= -->
+
+<h2>1. 게임 정체성 평가</h2>
+
+<!-- 1-1 장르 인지성 -->
+<h3>1-1. 장르 인지성 (0~5점)</h3>
+<p class="desc">플레이어와 외부 사람이 이 게임의 장르를 얼마나 쉽게 이해할 수 있는가?</p>
+<table>
+  <tr>
+    <th style="width:40px;">#</th>
+    <th>세부 질문</th>
+    <th style="width:80px;">예 (1점)</th>
+    <th style="width:80px;">아니오 (0점)</th>
+  </tr>
+  <tr>
+    <td class="idx">1</td>
+    <td class="qtext"><strong>장르 키워드 노출</strong><br>스토어/영상/첫 화면 등에서 장르를 암시하는 키워드·비주얼이 분명히 보인다.</td>
+    <td class="choice"><input type="radio" name="genre_q1" value="1"></td>
+    <td class="choice"><input type="radio" name="genre_q1" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">2</td>
+    <td class="qtext"><strong>게임플레이 패턴 인지</strong><br>짧은 플레이(5~10분) 후 “이 게임은 OO를 반복하는 게임이다”라고 설명할 수 있다.</td>
+    <td class="choice"><input type="radio" name="genre_q2" value="1"></td>
+    <td class="choice"><input type="radio" name="genre_q2" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">3</td>
+    <td class="qtext"><strong>레퍼런스 설명 용이성</strong><br>유사 게임 예시를 1~2개 들면서 “이 게임은 OO 계열”이라고 설명하기 쉽다.</td>
+    <td class="choice"><input type="radio" name="genre_q3" value="1"></td>
+    <td class="choice"><input type="radio" name="genre_q3" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">4</td>
+    <td class="qtext"><strong>채널 간 일관성</strong><br>스토어, 홍보물, 튜토리얼, 실제 플레이가 모두 같은 장르 인상을 준다.</td>
+    <td class="choice"><input type="radio" name="genre_q4" value="1"></td>
+    <td class="choice"><input type="radio" name="genre_q4" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">5</td>
+    <td class="qtext"><strong>포지셔닝 명확성</strong><br>“OO 장르이지만 OO 때문에 다르다”라는 문장을 자연스럽게 만들 수 있다.</td>
+    <td class="choice"><input type="radio" name="genre_q5" value="1"></td>
+    <td class="choice"><input type="radio" name="genre_q5" value="0"></td>
+  </tr>
+</table>
+
+<h3>1-1 코멘트</h3>
+<textarea placeholder="장르 인지와 관련해 보완이 필요한 지점이나 좋았던 점을 적어주세요."></textarea>
+
+
+<!-- 1-2 세계관 명확성 -->
+<h3>1-2. 세계관 명확성 (0~5점)</h3>
+<p class="desc">이 게임이 어떤 세계/배경에서, 누가, 무엇을 위해 싸우는지 이해할 수 있는가?</p>
+<table>
+  <tr>
+    <th>#</th><th>세부 질문</th><th>예</th><th>아니오</th>
+  </tr>
+  <tr>
+    <td class="idx">1</td>
+    <td class="qtext"><strong>기본 배경 인지</strong><br>게임 시작 후 짧은 시간 안에 시대·세계·환경(예: 해적 시대, 우주 전쟁 등)을 파악할 수 있다.</td>
+    <td class="choice"><input type="radio" name="worldclar_q1" value="1"></td>
+    <td class="choice"><input type="radio" name="worldclar_q1" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">2</td>
+    <td class="qtext"><strong>세력/역할 인지</strong><br>주요 세력·집단과 플레이어가 속한 편(역할)이 누구인지 구분할 수 있다.</td>
+    <td class="choice"><input type="radio" name="worldclar_q2" value="1"></td>
+    <td class="choice"><input type="radio" name="worldclar_q2" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">3</td>
+    <td class="qtext"><strong>목적 인지</strong><br>플레이어가 “우리는 무엇을 위해 싸우고/탐험하고/성장하는가?”를 이해하고 있다.</td>
+    <td class="choice"><input type="radio" name="worldclar_q3" value="1"></td>
+    <td class="choice"><input type="radio" name="worldclar_q3" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">4</td>
+    <td class="qtext"><strong>플레이 속 자연스러운 노출</strong><br>튜토리얼, 퀘스트, 환경, NPC 등을 통해 세계관 정보가 자연스럽게 드러난다.</td>
+    <td class="choice"><input type="radio" name="worldclar_q4" value="1"></td>
+    <td class="choice"><input type="radio" name="worldclar_q4" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">5</td>
+    <td class="qtext"><strong>요약 가능 여부</strong><br>몇 판 후 “이 게임은 이런 세계에서 이런 이유로 싸우는 게임”이라고 한두 문장으로 설명할 수 있다.</td>
+    <td class="choice"><input type="radio" name="worldclar_q5" value="1"></td>
+    <td class="choice"><input type="radio" name="worldclar_q5" value="0"></td>
+  </tr>
+</table>
+
+<h3>1-2 코멘트</h3>
+<textarea placeholder="세계관이 특히 잘 드러났던 장면이나, 반대로 헷갈렸던 부분을 적어주세요."></textarea>
+
+
+<!-- 1-3 핵심 재미 명확성 -->
+<h3>1-3. 핵심 재미(코어 판타지) 명확성 (0~5점)</h3>
+<p class="desc">이 게임이 유저에게 어떤 즐거움/판타지를 주려는지 드러나는가?</p>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr>
+    <td class="idx">1</td>
+    <td class="qtext"><strong>대표 행동 인지</strong><br>플레이어가 가장 많이 반복하는 핵심 행동(예: 약탈, 탈출, 콤보 등)이 무엇인지 명확하다.</td>
+    <td class="choice"><input type="radio" name="corefun_q1" value="1"></td>
+    <td class="choice"><input type="radio" name="corefun_q1" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">2</td>
+    <td class="qtext"><strong>감정/판타지 인지</strong><br>“이 게임은 OO하는 느낌(판타지)을 주려고 한다” 를 말할 수 있다.</td>
+    <td class="choice"><input type="radio" name="corefun_q2" value="1"></td>
+    <td class="choice"><input type="radio" name="corefun_q2" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">3</td>
+    <td class="qtext"><strong>초반 체감 속도</strong><br>첫 세션(10~20분) 안에 그 핵심 재미를 실제로 느끼는 순간이 있다.</td>
+    <td class="choice"><input type="radio" name="corefun_q3" value="1"></td>
+    <td class="choice"><input type="radio" name="corefun_q3" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">4</td>
+    <td class="qtext"><strong>루프/보상 일치</strong><br>보상 구조가 그 핵심 재미를 반복하고 강화하는 방향으로 설계되어 있다.</td>
+    <td class="choice"><input type="radio" name="corefun_q4" value="1"></td>
+    <td class="choice"><input type="radio" name="corefun_q4" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">5</td>
+    <td class="qtext"><strong>외부 설명 용이성</strong><br>다른 사람에게 “이 게임의 제일 재밌는 포인트는 OO야”라고 구체적으로 설명할 수 있다.</td>
+    <td class="choice"><input type="radio" name="corefun_q5" value="1"></td>
+    <td class="choice"><input type="radio" name="corefun_q5" value="0"></td>
+  </tr>
+</table>
+
+<h3>1-3 코멘트</h3>
+<textarea placeholder="핵심 재미가 잘 터지는 구간 / 죽는 구간을 구체적으로 적어주세요."></textarea>
+
+
+<!-- ========================================================= -->
+<!-- 섹션 2. 세계관 정합성 -->
+<!-- ========================================================= -->
+
+<h2>2. 세계관 정합성 평가</h2>
+
+<!-- 2-1 세계관 x 아트 -->
+<h3>2-1. 세계관 ↔ 아트 적합성 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr>
+    <td class="idx">1</td>
+    <td class="qtext"><strong>톤 일관성</strong><br>배경/오브젝트/캐릭터가 동일한 세계에서 온 것처럼 보인다.</td>
+    <td class="choice"><input type="radio" name="worldart_q1" value="1"></td>
+    <td class="choice"><input type="radio" name="worldart_q1" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">2</td>
+    <td class="qtext"><strong>세계관 키워드 반영</strong><br>주요 지역 디자인에 세계관 키워드(해적, 황무지, 고대 문명 등)가 잘 드러난다.</td>
+    <td class="choice"><input type="radio" name="worldart_q2" value="1"></td>
+    <td class="choice"><input type="radio" name="worldart_q2" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">3</td>
+    <td class="qtext"><strong>컬러/라이팅과 분위기</strong><br>컬러와 조명이 서사/상황(위험, 평화, 비극 등)을 잘 전달한다.</td>
+    <td class="choice"><input type="radio" name="worldart_q3" value="1"></td>
+    <td class="choice"><input type="radio" name="worldart_q3" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">4</td>
+    <td class="qtext"><strong>디테일의 설정 반영</strong><br>간판, 아이템, UI 등 작은 요소에도 설정이 스며 있다.</td>
+    <td class="choice"><input type="radio" name="worldart_q4" value="1"></td>
+    <td class="choice"><input type="radio" name="worldart_q4" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">5</td>
+    <td class="qtext"><strong>시그니처 비주얼</strong><br>이 게임의 세계관을 상징하는 인상적인 비주얼(장소/씬)이 있다.</td>
+    <td class="choice"><input type="radio" name="worldart_q5" value="1"></td>
+    <td class="choice"><input type="radio" name="worldart_q5" value="0"></td>
+  </tr>
+</table>
+
+<!-- 2-2 세계관 x 스토리 -->
+<h3>2-2. 세계관 ↔ 스토리 분위기 적합성 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr>
+    <td class="idx">1</td>
+    <td class="qtext"><strong>기본 테마 일치</strong><br>스토리의 주제/메시지가 세계관 키워드와 일치한다.</td>
+    <td class="choice"><input type="radio" name="worldstory_q1" value="1"></td>
+    <td class="choice"><input type="radio" name="worldstory_q1" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">2</td>
+    <td class="qtext"><strong>톤 일관성</strong><br>코믹/진지/다크 등 감정 톤이 갑자기 튀지 않고 세계관과 맞는다.</td>
+    <td class="choice"><input type="radio" name="worldstory_q2" value="1"></td>
+    <td class="choice"><input type="radio" name="worldstory_q2" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">3</td>
+    <td class="qtext"><strong>세력/역사 활용</strong><br>세계 설정(과거 사건, 세력 관계)이 실제 스토리 전개에 활용된다.</td>
+    <td class="choice"><input type="radio" name="worldstory_q3" value="1"></td>
+    <td class="choice"><input type="radio" name="worldstory_q3" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">4</td>
+    <td class="qtext"><strong>퀘스트와 설정 연결</strong><br>퀘스트들이 단순 심부름이 아니라 세계관을 드러내는 역할을 한다.</td>
+    <td class="choice"><input type="radio" name="worldstory_q4" value="1"></td>
+    <td class="choice"><input type="radio" name="worldstory_q4" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">5</td>
+    <td class="qtext"><strong>인상적인 장면</strong><br>세계관을 강하게 각인시키는 스토리 씬/컷신이 있다.</td>
+    <td class="choice"><input type="radio" name="worldstory_q5" value="1"></td>
+    <td class="choice"><input type="radio" name="worldstory_q5" value="0"></td>
+  </tr>
+</table>
+
+<!-- 2-3 세계관 x 캐릭터 -->
+<h3>2-3. 세계관 ↔ 캐릭터 서사 적합성 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr>
+    <td class="idx">1</td>
+    <td class="qtext"><strong>배경/직업 설득력</strong><br>주요 캐릭터의 출신/직업/능력이 세계 설정과 어울린다.</td>
+    <td class="choice"><input type="radio" name="worldchar_q1" value="1"></td>
+    <td class="choice"><input type="radio" name="worldchar_q1" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">2</td>
+    <td class="qtext"><strong>동기 설득력</strong><br>캐릭터가 이 세계에서 그 행동을 할 수밖에 없는 이유가 있다.</td>
+    <td class="choice"><input type="radio" name="worldchar_q2" value="1"></td>
+    <td class="choice"><input type="radio" name="worldchar_q2" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">3</td>
+    <td class="qtext"><strong>성장/변화와 설정 일치</strong><br>캐릭터 성장, 배신, 동맹 등이 설정과 모순 없이 진행된다.</td>
+    <td class="choice"><input type="radio" name="worldchar_q3" value="1"></td>
+    <td class="choice"><input type="radio" name="worldchar_q3" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">4</td>
+    <td class="qtext"><strong>외형/성격 일관성</strong><br>비주얼, 말투, 행동이 한 인물로 자연스럽게 묶인다.</td>
+    <td class="choice"><input type="radio" name="worldchar_q4" value="1"></td>
+    <td class="choice"><input type="radio" name="worldchar_q4" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">5</td>
+    <td class="qtext"><strong>세계관 대표성</strong><br>“이 캐릭터가 곧 이 세계를 상징한다”라고 할 수 있는 인물이 있다.</td>
+    <td class="choice"><input type="radio" name="worldchar_q5" value="1"></td>
+    <td class="choice"><input type="radio" name="worldchar_q5" value="0"></td>
+  </tr>
+</table>
+
+<!-- 2-4 세계관 x 몬스터/NPC -->
+<h3>2-4. 세계관 ↔ 몬스터 / NPC 적합성 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr>
+    <td class="idx">1</td>
+    <td class="qtext"><strong>생태/역할 설명 가능</strong><br>몬스터/NPC가 이 세계에서 어떤 역할/생태를 갖는지 설명 가능하다.</td>
+    <td class="choice"><input type="radio" name="worldcre_q1" value="1"></td>
+    <td class="choice"><input type="radio" name="worldcre_q1" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">2</td>
+    <td class="qtext"><strong>디자인 일관성</strong><br>동일 세력/지역에 속한 몬스터/NPC들의 디자인 톤이 일관적이다.</td>
+    <td class="choice"><input type="radio" name="worldcre_q2" value="1"></td>
+    <td class="choice"><input type="radio" name="worldcre_q2" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">3</td>
+    <td class="qtext"><strong>전투 패턴과 설정 연결</strong><br>공격 방식, 이동 패턴 등이 설정(예: 짐승형/기계형/정예병 등)과 연결된다.</td>
+    <td class="choice"><input type="radio" name="worldcre_q3" value="1"></td>
+    <td class="choice"><input type="radio" name="worldcre_q3" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">4</td>
+    <td class="qtext"><strong>NPC 대사/태도</strong><br>NPC의 말투·태도가 세계 상황(전쟁/평화/폭정 등)을 잘 반영한다.</td>
+    <td class="choice"><input type="radio" name="worldcre_q4" value="1"></td>
+    <td class="choice"><input type="radio" name="worldcre_q4" value="0"></td>
+  </tr>
+  <tr>
+    <td class="idx">5</td>
+    <td class="qtext"><strong>기억에 남는 개체</strong><br>세계관을 떠올리면 같이 떠오르는 시그니처 몬스터/NPC가 있다.</td>
+    <td class="choice"><input type="radio" name="worldcre_q5" value="1"></td>
+    <td class="choice"><input type="radio" name="worldcre_q5" value="0"></td>
+  </tr>
+</table>
+
+<h3>2-5 코멘트</h3>
+<textarea placeholder="세계관 정합성 관점에서 인상적이었던 요소나 문제점을 정리해주세요."></textarea>
+
+
+<!-- ========================================================= -->
+<!-- 섹션 3. UX 평가 -->
+<!-- ========================================================= -->
+
+<h2>3. UX 평가</h2>
+
+<!-- 3-1 플로우 -->
+<h3>3-1. 플로우 / 온보딩 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr><td class="idx">1</td><td class="qtext"><strong>초기 목표 제시</strong><br>게임 시작 직후 “지금 무엇을 하면 되는지”가 명확하다.</td>
+      <td class="choice"><input type="radio" name="uxflow_q1" value="1"></td>
+      <td class="choice"><input type="radio" name="uxflow_q1" value="0"></td></tr>
+  <tr><td class="idx">2</td><td class="qtext"><strong>동선 명확성</strong><br>다음에 어디로 가야 하는지(메뉴/필드)가 헷갈리지 않는다.</td>
+      <td class="choice"><input type="radio" name="uxflow_q2" value="1"></td>
+      <td class="choice"><input type="radio" name="uxflow_q2" value="0"></td></tr>
+  <tr><td class="idx">3</td><td class="qtext"><strong>튜토리얼 과부하 방지</strong><br>튜토리얼이 한 번에 너무 많은 정보를 주지 않는다.</td>
+      <td class="choice"><input type="radio" name="uxflow_q3" value="1"></td>
+      <td class="choice"><input type="radio" name="uxflow_q3" value="0"></td></tr>
+  <tr><td class="idx">4</td><td class="qtext"><strong>재접/복귀 동선</strong><br>오래 쉬었다 다시 와도 “뭘 해야 할지” 금방 떠올릴 수 있다.</td>
+      <td class="choice"><input type="radio" name="uxflow_q4" value="1"></td>
+      <td class="choice"><input type="radio" name="uxflow_q4" value="0"></td></tr>
+  <tr><td class="idx">5</td><td class="qtext"><strong>플로우와 재미 연결</strong><br>안내/가이드가 지루한 강의가 아니라 실제 재미있는 상황과 결합한다.</td>
+      <td class="choice"><input type="radio" name="uxflow_q5" value="1"></td>
+      <td class="choice"><input type="radio" name="uxflow_q5" value="0"></td></tr>
+</table>
+
+<!-- 3-2 가독성 -->
+<h3>3-2. 정보 가독성 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr><td class="idx">1</td><td class="qtext"><strong>상태 정보 가독성</strong><br>HP/자원/버프/디버프 등이 한눈에 들어온다.</td>
+      <td class="choice"><input type="radio" name="uxread_q1" value="1"></td>
+      <td class="choice"><input type="radio" name="uxread_q1" value="0"></td></tr>
+  <tr><td class="idx">2</td><td class="qtext"><strong>전투 상황 인지</strong><br>적 위치, 위험 구역, 투사체 등이 쉽게 보인다.</td>
+      <td class="choice"><input type="radio" name="uxread_q2" value="1"></td>
+      <td class="choice"><input type="radio" name="uxread_q2" value="0"></td></tr>
+  <tr><td class="idx">3</td><td class="qtext"><strong>UI 위계</strong><br>중요한 정보와 부가 정보가 시각적으로 구분되어 있다.</td>
+      <td class="choice"><input type="radio" name="uxread_q3" value="1"></td>
+      <td class="choice"><input type="radio" name="uxread_q3" value="0"></td></tr>
+  <tr><td class="idx">4</td><td class="qtext"><strong>텍스트 가독성</strong><br>폰트 크기, 줄 간격, 대비가 읽기 좋다.</td>
+      <td class="choice"><input type="radio" name="uxread_q4" value="1"></td>
+      <td class="choice"><input type="radio" name="uxread_q4" value="0"></td></tr>
+  <tr><td class="idx">5</td><td class="qtext"><strong>플랫폼 최적화</strong><br>모바일/패드/PC 등 주요 플랫폼에서 UI가 잘 보이도록 조정되어 있다.</td>
+      <td class="choice"><input type="radio" name="uxread_q5" value="1"></td>
+      <td class="choice"><input type="radio" name="uxread_q5" value="0"></td></tr>
+</table>
+
+<!-- 3-3 피드백 -->
+<h3>3-3. 피드백 / 경고 체계 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr><td class="idx">1</td><td class="qtext"><strong>피격/위험 경고</strong><br>위험 상황에서 시각/청각 경고가 충분히 빠르고 명확하다.</td>
+      <td class="choice"><input type="radio" name="uxfb_q1" value="1"></td>
+      <td class="choice"><input type="radio" name="uxfb_q1" value="0"></td></tr>
+  <tr><td class="idx">2</td><td class="qtext"><strong>성공/실패 피드백</strong><br>목표 달성/실패 시 만족스럽거나 납득 가는 피드백이 있다.</td>
+      <td class="choice"><input type="radio" name="uxfb_q2" value="1"></td>
+      <td class="choice"><input type="radio" name="uxfb_q2" value="0"></td></tr>
+  <tr><td class="idx">3</td><td class="qtext"><strong>입력 응답성</strong><br>조작에 대한 반응(애니, 이펙트, 사운드)이 즉각적이다.</td>
+      <td class="choice"><input type="radio" name="uxfb_q3" value="1"></td>
+      <td class="choice"><input type="radio" name="uxfb_q3" value="0"></td></tr>
+  <tr><td class="idx">4</td><td class="qtext"><strong>피로도 관리</strong><br>알림/팝업/효과가 과도하지 않아 눈/귀 피로를 유발하지 않는다.</td>
+      <td class="choice"><input type="radio" name="uxfb_q4" value="1"></td>
+      <td class="choice"><input type="radio" name="uxfb_q4" value="0"></td></tr>
+  <tr><td class="idx">5</td><td class="qtext"><strong>피드백이 주는 재미</strong><br>타격감/파괴감/획득감 등 피드백 자체가 재미 요소가 된다.</td>
+      <td class="choice"><input type="radio" name="uxfb_q5" value="1"></td>
+      <td class="choice"><input type="radio" name="uxfb_q5" value="0"></td></tr>
+</table>
+
+<h3>3-4 코멘트</h3>
+<textarea placeholder="UX 관점에서 플레이가 막히는 지점 / 감탄한 지점을 적어주세요."></textarea>
+
+
+<!-- ========================================================= -->
+<!-- 섹션 4. 시스템 / 게임디자인 -->
+<!-- ========================================================= -->
+
+<h2>4. 시스템 / 게임디자인 평가</h2>
+
+<!-- 4-1 코어 루프 의미성 -->
+<h3>4-1. 코어 루프의 세계관 의미성 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr><td class="idx">1</td><td class="qtext"><strong>현실성/설정 설득력</strong><br>반복하는 행동이 설정상 이 세계에서 자연스러운 일이다.</td>
+      <td class="choice"><input type="radio" name="sysloop_q1" value="1"></td>
+      <td class="choice"><input type="radio" name="sysloop_q1" value="0"></td></tr>
+  <tr><td class="idx">2</td><td class="qtext"><strong>서사 연계</strong><br>루프를 반복함으로써 스토리나 세계 상태가 변화하는 느낌이 있다.</td>
+      <td class="choice"><input type="radio" name="sysloop_q2" value="1"></td>
+      <td class="choice"><input type="radio" name="sysloop_q2" value="0"></td></tr>
+  <tr><td class="idx">3</td><td class="qtext"><strong>역할 판타지 연계</strong><br>루프가 캐릭터/직업 판타지를 체험하는 수단이 된다.</td>
+      <td class="choice"><input type="radio" name="sysloop_q3" value="1"></td>
+      <td class="choice"><input type="radio" name="sysloop_q3" value="0"></td></tr>
+  <tr><td class="idx">4</td><td class="qtext"><strong>보상 구조 연계</strong><br>루프 결과로 얻는 보상이 서사/세계와 연결되어 있다.</td>
+      <td class="choice"><input type="radio" name="sysloop_q4" value="1"></td>
+      <td class="choice"><input type="radio" name="sysloop_q4" value="0"></td></tr>
+  <tr><td class="idx">5</td><td class="qtext"><strong>요약 가능성</strong><br>“이 세계에서 당연히 이렇게 살아간다”라는 말로 루프를 설명할 수 있다.</td>
+      <td class="choice"><input type="radio" name="sysloop_q5" value="1"></td>
+      <td class="choice"><input type="radio" name="sysloop_q5" value="0"></td></tr>
+</table>
+
+<!-- 4-2 난이도 공정성 -->
+<h3>4-2. 난이도 공정성 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr><td class="idx">1</td><td class="qtext"><strong>패턴 학습 가능</strong><br>적/기믹 패턴이 반복 노출되며 학습할 수 있다.</td>
+      <td class="choice"><input type="radio" name="sysdiff_q1" value="1"></td>
+      <td class="choice"><input type="radio" name="sysdiff_q1" value="0"></td></tr>
+  <tr><td class="idx">2</td><td class="qtext"><strong>정보 전달</strong><br>죽음/실패의 원인을 이해할 수 있을 만큼 정보가 제공된다.</td>
+      <td class="choice"><input type="radio" name="sysdiff_q2" value="1"></td>
+      <td class="choice"><input type="radio" name="sysdiff_q2" value="0"></td></tr>
+  <tr><td class="idx">3</td><td class="qtext"><strong>난이도 곡선</strong><br>초반→중반→후반으로 갈수록 난이도가 과도한 급상승 없이 자연스럽다.</td>
+      <td class="choice"><input type="radio" name="sysdiff_q3" value="1"></td>
+      <td class="choice"><input type="radio" name="sysdiff_q3" value="0"></td></tr>
+  <tr><td class="idx">4</td><td class="qtext"><strong>빌드/스펙 편차 보정</strong><br>스펙 차이가 있어도 플레이 실력/전략으로 어느 정도 보정할 수 있다.</td>
+      <td class="choice"><input type="radio" name="sysdiff_q4" value="1"></td>
+      <td class="choice"><input type="radio" name="sysdiff_q4" value="0"></td></tr>
+  <tr><td class="idx">5</td><td class="qtext"><strong>실패 체감</strong><br>실패했을 때 “운 나쁘다”보다 “내가 더 잘해야겠다”가 먼저 든다.</td>
+      <td class="choice"><input type="radio" name="sysdiff_q5" value="1"></td>
+      <td class="choice"><input type="radio" name="sysdiff_q5" value="0"></td></tr>
+</table>
+
+<h3>4-3 코멘트</h3>
+<textarea placeholder="코어 루프·난이도 관련 인사이트를 적어주세요."></textarea>
+
+
+<!-- ========================================================= -->
+<!-- 섹션 5. 경제 / 수익화 -->
+<!-- ========================================================= -->
+
+<h2>5. 경제 / 보상 / 수익화 평가</h2>
+
+<!-- 5-1 성장/보상 -->
+<h3>5-1. 성장 & 보상 구조 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr><td class="idx">1</td><td class="qtext"><strong>초기 성장 체감</strong><br>초반에 성장/강화가 눈에 띄게 느껴진다.</td>
+      <td class="choice"><input type="radio" name="eco_growth_q1" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_growth_q1" value="0"></td></tr>
+  <tr><td class="idx">2</td><td class="qtext"><strong>중후반 성장 피로도</strong><br>중반 이후에도 성장이 완전히 벽에 막혀 있진 않다.</td>
+      <td class="choice"><input type="radio" name="eco_growth_q2" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_growth_q2" value="0"></td></tr>
+  <tr><td class="idx">3</td><td class="qtext"><strong>다양한 획득 루트</strong><br>필요 자원을 얻는 방법이 여러 개 존재한다.</td>
+      <td class="choice"><input type="radio" name="eco_growth_q3" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_growth_q3" value="0"></td></tr>
+  <tr><td class="idx">4</td><td class="qtext"><strong>보상 의미성</strong><br>보상이 실제 플레이에 체감 가능한 변화를 준다.</td>
+      <td class="choice"><input type="radio" name="eco_growth_q4" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_growth_q4" value="0"></td></tr>
+  <tr><td class="idx">5</td><td class="qtext"><strong>보상과 판타지 일치</strong><br>획득하는 보상이 세계관/역할 판타지와 잘 맞는다.</td>
+      <td class="choice"><input type="radio" name="eco_growth_q5" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_growth_q5" value="0"></td></tr>
+</table>
+
+<!-- 5-2 과금 공정성 -->
+<h3>5-2. 과금 공정성 / P2W 체감 (0~5점)</h3>
+<table>
+  <tr><th>#</th><th>세부 질문</th><th>예</th><th>아니오</th></tr>
+  <tr><td class="idx">1</td><td class="qtext"><strong>핵심 컨텐츠 접근성</strong><br>핵심 컨텐츠는 과금 없이도 기본적으로 접근 가능하다.</td>
+      <td class="choice"><input type="radio" name="eco_monet_q1" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_monet_q1" value="0"></td></tr>
+  <tr><td class="idx">2</td><td class="qtext"><strong>과금/비과금 격차</strong><br>과금이 유리하긴 하지만, 비과금도 의미 있는 성취를 할 수 있다.</td>
+      <td class="choice"><input type="radio" name="eco_monet_q2" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_monet_q2" value="0"></td></tr>
+  <tr><td class="idx">3</td><td class="qtext"><strong>정보 투명성</strong><br>뽑기 확률, 구성품, 가격 등이 충분히 명시되어 있다.</td>
+      <td class="choice"><input type="radio" name="eco_monet_q3" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_monet_q3" value="0"></td></tr>
+  <tr><td class="idx">4</td><td class="qtext"><strong>과금 압박</strong><br>플레이 과정에서 과도한 과금 압박(팝업, 벽 등)이 느껴지지 않는다.</td>
+      <td class="choice"><input type="radio" name="eco_monet_q4" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_monet_q4" value="0"></td></tr>
+  <tr><td class="idx">5</td><td class="qtext"><strong>가성비/납득감</strong><br>주요 패키지/배틀패스 가격 대비 가치가 납득된다.</td>
+      <td class="choice"><input type="radio" name="eco_monet_q5" value="1"></td>
+      <td class="choice"><input type="radio" name="eco_monet_q5" value="0"></td></tr>
+</table>
+
+<h3>5-3 코멘트</h3>
+<textarea placeholder="성장/보상/과금 구조에 대한 인사이트를 적어주세요."></textarea>
+
+
+<!-- ========================================================= -->
+<!-- 섹션 6. 기타 축 요약 (숫자 점수) -->
+<!-- ========================================================= -->
+
+<h2>6. 기타 축 요약 점수 (1~5점)</h2>
+<p class="desc">여기는 세부 체크리스트 대신 간단 점수+코멘트만 기록하는 영역입니다.</p>
+
+<table>
+  <tr>
+    <th style="width:18%;">영역</th>
+    <th>설명</th>
+    <th style="width:10%;">점수(1~5)</th>
+    <th style="width:35%;">코멘트</th>
+  </tr>
+  <tr>
+    <td class="idx">아트</td>
+    <td>스타일, 가독성, 연출, 기술적 완성도</td>
+    <td class="choice"><input type="number" min="1" max="5" name="art_score"></td>
+    <td><textarea></textarea></td>
+  </tr>
+  <tr>
+    <td class="idx">스토리</td>
+    <td>구조, 감정선, 캐릭터 아크, 퀘스트 통합</td>
+    <td class="choice"><input type="number" min="1" max="5" name="story_score"></td>
+    <td><textarea></textarea></td>
+  </tr>
+  <tr>
+    <td class="idx">캐릭터</td>
+    <td>개성, 호감도, 팬덤 잠재력</td>
+    <td class="choice"><input type="number" min="1" max="5" name="char_score"></td>
+    <td><textarea></textarea></td>
+  </tr>
+  <tr>
+    <td class="idx">몬스터 / NPC</td>
+    <td>패턴 재미, 인식 가능성, 역할 설계</td>
+    <td class="choice"><input type="number" min="1" max="5" name="mon_score"></td>
+    <td><textarea></textarea></td>
+  </tr>
+  <tr>
+    <td class="idx">오디오</td>
+    <td>BGM, SFX, 보이스, UX 연계</td>
+    <td class="choice"><input type="number" min="1" max="5" name="audio_score"></td>
+    <td><textarea></textarea></td>
+  </tr>
+  <tr>
+    <td class="idx">라이브/커뮤니티</td>
+    <td>이벤트/운영, 커뮤니티/UGC 관점 잠재력</td>
+    <td class="choice"><input type="number" min="1" max="5" name="live_score"></td>
+    <td><textarea></textarea></td>
+  </tr>
+</table>
+
+
+<!-- ========================================================= -->
+<!-- 총점 계산 -->
+<!-- ========================================================= -->
+
+<button class="btn" onclick="calculateTotal()">총점 계산</button>
+<div class="total-box" id="totalBox"></div>
+
+<script>
+function calculateTotal() {
+    let total = 0;
+    let count = 0;
+
+    // 1) 모든 라디오(O/X) 점수
+    const radios = document.querySelectorAll("input[type='radio']:checked");
+    radios.forEach(r => {
+        total += Number(r.value);
+        count += 1;
+    });
+
+    // 2) 숫자 점수
+    const nums = document.querySelectorAll("input[type='number']");
+    nums.forEach(n => {
+        if (n.value) {
+            const v = Number(n.value);
+            if (!isNaN(v)) {
+                total += v;
+                count += 1;
+            }
+        }
+    });
+
+    const box = document.getElementById("totalBox");
+    if (count === 0) {
+        box.textContent = "선택/입력된 점수가 없습니다.";
+        return;
+    }
+
+    const avg = (total / count).toFixed(2);
+    box.textContent = "선택된 " + count + "개 항목 기준 총점: " + total + "점 / 평균: " + avg + "점";
+}
+</script>
+
+</body>
+</html>
